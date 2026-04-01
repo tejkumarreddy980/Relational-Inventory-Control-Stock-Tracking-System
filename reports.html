@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — InvControl</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside id="sidebarSlot" class="sidebar"></aside>
+  <header id="topbarSlot" class="topbar"></header>
+  <main class="main-content">
+    <div class="page-header">
+      <div><h2>Reports</h2><p>Stock and inventory analytics</p></div>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Print</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;">
+
+      <!-- Stock Value by Category -->
+      <div class="card">
+        <div class="card-header"><div class="card-title">📊 Stock Value by Category</div></div>
+        <div id="catReport" style="display:flex;flex-direction:column;gap:.5rem;"></div>
+      </div>
+
+      <!-- Low Stock Report -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚠️ Low Stock Report</div>
+          <span id="lowCount" class="badge badge-warning"></span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>SKU</th><th>Product</th><th>Stock</th><th>Reorder</th><th>Required</th></tr></thead>
+            <tbody id="lowStockTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Inventory Valuation -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">💰 Full Inventory Valuation</div>
+        <div>
+          Total Value: <strong id="totalVal" style="color:var(--success);font-size:1.1rem;"></strong>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Qty</th><th>Unit</th><th>Unit Price</th><th>Total Value</th><th>Status</th></tr></thead>
+          <tbody id="valuationTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

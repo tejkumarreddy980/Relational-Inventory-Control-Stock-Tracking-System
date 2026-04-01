@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Orders — InvControl</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside id="sidebarSlot" class="sidebar"></aside>
+  <header id="topbarSlot" class="topbar"></header>
+  <main class="main-content">
+    <div class="page-header">
+      <div><h2>Purchase Orders</h2><p>Manage procurement and supplier orders</p></div>
+      <button class="btn btn-primary" id="newOrderBtn">＋ New Purchase Order</button>
+    </div>
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>PO Number</th><th>Supplier</th><th>Status</th><th>Total</th><th>Created By</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- New Order Modal -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>New Purchase Order</h3>
+      <button class="modal-close" onclick="closeOrderModal()">✕</button>
+    </div>
+    <form id="orderForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Supplier</label>
+          <select class="form-control" id="orderSupplier">
+            <option value="">— Select Supplier —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <input class="form-control" id="orderNotes" placeholder="Optional notes">
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--glass-border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;">
+          <strong style="font-size:.9rem;">Order Items</strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="addItemBtn">＋ Add Item</button>
+        </div>
+        <div id="orderItems"></div>
+      </div>
+
+      <div style="text-align:right;font-size:1rem;font-weight:700;color:var(--accent-light);margin-bottom:.5rem;">
+        Total: <span id="orderTotal">₹0.00</span>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeOrderModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Status Update Modal -->
+<div class="modal-overlay" id="statusModal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-header">
+      <h3>Update Order Status</h3>
+      <button class="modal-close" onclick="closeStatusModal()">✕</button>
+    </div>
+    <div class="form-group" style="margin-top:.5rem;">
+      <label>PO: <span id="statusPoNum" style="color:var(--accent-light);"></span></label>
+      <select class="form-control" id="newStatus">
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="received">Received (auto-stocks items)</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="closeStatusModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="saveStatus()">Update Status</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

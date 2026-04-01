@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory — InvControl</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside id="sidebarSlot" class="sidebar"></aside>
+  <header id="topbarSlot" class="topbar"></header>
+  <main class="main-content">
+    <div class="page-header">
+      <div><h2>Inventory Transactions</h2><p>Track all stock movements</p></div>
+      <div style="display:flex;gap:.75rem;">
+        <button class="btn btn-success" id="btnIn">➕ Stock IN</button>
+        <button class="btn btn-danger"  id="btnOut">➖ Stock OUT</button>
+      </div>
+    </div>
+
+    <!-- Low Stock Alert Banner -->
+    <div id="lowStockBanner"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Transaction History</div>
+        <span id="txCount" style="font-size:.82rem;color:var(--text-muted);"></span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Date</th><th>SKU</th><th>Product</th><th>Type</th><th>Quantity</th><th>Reference</th><th>Notes</th><th>By</th></tr></thead>
+          <tbody id="txTable"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Transaction Modal -->
+<div class="modal-overlay" id="txModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="txModalTitle">Record Stock IN</h3>
+      <button class="modal-close" onclick="closeTxModal()">✕</button>
+    </div>
+    <form id="txForm">
+      <input type="hidden" id="txType">
+      <div class="form-group">
+        <label>Product *</label>
+        <select class="form-control" id="txProduct" required>
+          <option value="">— Select Product —</option>
+        </select>
+      </div>
+      <div id="stockInfo" style="margin-bottom:.75rem;font-size:.85rem;color:var(--text-secondary);"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Quantity *</label><input class="form-control" id="txQty" type="number" min="1" required></div>
+        <div class="form-group"><label>Reference</label><input class="form-control" id="txRef" placeholder="Invoice / PO number"></div>
+      </div>
+      <div class="form-group"><label>Notes</label><textarea class="form-control" id="txNotes" rows="2"></textarea></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeTxModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="txSaveBtn">Save Transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>
